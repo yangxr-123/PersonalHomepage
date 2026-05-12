@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>第一篇技术博客 - YangXR's Homepage</title>
+  <title>AI Agent 辅助编程实践：从零搭建个人主页 - YangXR's Homepage</title>
   <link rel="stylesheet" href="../../css/style.css">
   <link rel="stylesheet" href="../../css/post.css">
 </head>
@@ -28,28 +28,137 @@
     <article class="post-container">
       <header class="post-header">
         <a href="../index.html" class="back-link">← 返回博客列表</a>
-        <h1 class="post-title">第一篇技术博客</h1>
+        <h1 class="post-title">AI Agent 辅助编程实践：从零搭建个人主页的思考与总结</h1>
         <div class="post-meta">
           <time datetime="2026-05-12">2026年5月12日</time>
-          <span class="post-tag">待定</span>
+          <span class="post-tag">AI & 开发实践</span>
         </div>
       </header>
 
-      <!-- 文章内容区域 - 待填写具体内容 -->
+      <!-- 文章内容 -->
       <div class="post-content">
+
+        <!-- ========== 引言 ========== -->
+        <h2 id="intro">引言</h2>
+
+        <p>【范例】在算法基础课程的大作业中，我需要使用 AI Agent 辅助完成个人主页网站与技术博客的搭建。这次作业不仅是一次 Web 开发练习，更是一次对"人机协作编程模式"的深度体验。本文将记录从项目规划、技术选型、代码生成到最终部署的全过程，重点分享我在使用 AI 辅助编程过程中的观察与思考。</p>
+
         <blockquote>
-          <p>博客主题和内容将在确定后补充于此处。</p>
-          <p>可选方向：三维视觉 / 算法 / 数据结构 / AI 辅助编程实践 等。</p>
+          <p>【提示】这里可以写：你为什么选这个主题、背景是什么、你对 AI 编程工具的初始印象等。</p>
         </blockquote>
 
-        <h2>引言</h2>
-        <p><!-- TODO: 填写引言内容 --></p>
 
-        <h2>正文</h2>
-        <p><!-- TODO: 填写正文内容 --></p>
+        <!-- ========== 一、项目概述 ========== -->
+        <h2 id="project-overview">一、项目概述</h2>
 
-        <h2>总结</h2>
-        <p><!-- TODO: 填写总结内容 --></p>
+        <h3>1.1 任务目标</h3>
+        <p>【范例】本次大作业要求完成两部分内容：</p>
+        <ul>
+          <li><strong>搭建个人主页：</strong>包含个人简介、项目展示、博客入口等基本功能</li>
+          <li><strong>撰写技术博客：</strong>选择一个技术主题，撰写体现个人思考的文章</li>
+          <li><strong>使用 AI Agent 协作：</strong>整个开发过程需要借助 AI 工具完成</li>
+        </ul>
+
+        <h3>1.2 技术选型</h3>
+        <p>【范例】经过评估，我选择了纯 HTML + CSS + JavaScript 的技术栈。主要考虑因素包括：零依赖、易于理解、部署简单、足以满足作业需求。</p>
+
+        <pre><code>// 项目结构示例
+PersonalHomepage/
+├── index.html              # 首页
+├── AGENTS.md               # AI 协作规范文档
+├── blog/
+│   ├── index.html          # 博客列表
+│   └── posts/
+│       └── first-post.html # 博客文章
+├── css/                    # 样式文件
+└── js/                     # 脚本文件
+</code></pre>
+
+        <blockquote>
+          <p>【提示】这里可以补充：你的具体选型理由、是否有考虑过其他方案（如 React/Vue）、最终决策过程等。</p>
+        </blockquote>
+
+
+        <!-- ========== 二、AI 协作流程 ========== -->
+        <h2 id="ai-workflow">二、AI 协作工作流</h2>
+
+        <h3>2.1 规范先行：编写 AGENTS.md</h3>
+        <p>【范例】按照课程推荐的 AI 编程流程，我首先创建了 <code>AGENTS.md</code> 规范文档。这份文档定义了项目的结构约定、编码规范、设计风格等内容，相当于给 AI Agent 提供了一份"项目说明书"。实际经验表明，规范文档越清晰，后续与 AI 的协作效率越高。</p>
+
+        <h3>2.2 分步迭代开发</h3>
+        <p>【范例】我采用了分步迭代的开发方式：</p>
+        <ol>
+          <li><strong>第一步 - 骨架搭建：</strong>让 AI 生成所有 HTML 页面的基础结构和导航框架</li>
+          <li><strong>第二步 - 样式实现：</strong>逐步完善 CSS，包括响应式布局和交互效果</li>
+          <li><strong>第三步 - 功能增强：</strong>添加图片轮播、平滑滚动等 JavaScript 交互逻辑</li>
+          <li><strong>第四步 - 反复调整：</strong>根据预览效果不断修改样式和内容</li>
+        </ol>
+
+        <h3>2.3 实际协作中的挑战</h3>
+        <p>【范例】在实际操作中，我也遇到了一些典型问题……</p>
+
+        <blockquote>
+          <p>【提示】这里是核心部分！建议详细展开写：<br>
+          - AI 生成的代码哪些地方你满意？<br>
+          - 哪些地方不符合预期，你是如何修改的？<br>
+          - 有没有遇到 AI "幻觉"或错误代码？如何发现的？<br>
+          - 你觉得 AI 做得好的地方 vs 需要人工把关的地方分别是什么？</p>
+        </blockquote>
+
+
+        <!-- ========== 三、关键技术与实现 ========== -->
+        <h2 id="tech-details">三、关键技术与实现</h2>
+
+        <h3>3.1 响应式布局设计</h3>
+        <p>【范例】页面采用了移动优先（Mobile-First）的设计策略，通过 CSS Grid 和 Flexbox 实现灵活布局。针对不同屏幕尺寸设置了三个断点：Mobile (&lt;768px)、Tablet (768px-1024px)、Desktop (&gt;1024px)。这种方式确保了页面在各种设备上的可访问性。</p>
+
+        <h3>3.2 图片轮播组件</h3>
+        <p>【范例】Hero 区域的相册采用了纯原生 JavaScript 实现的轮播组件，支持自动播放（4秒间隔）、手动切换、圆点指示器和鼠标悬停暂停等功能。在实现过程中遇到了定时器管理的问题——当用户快速移入移出时会出现连续切换的现象。通过引入状态标志位（<code>isPlaying</code>）并确保每次启动前清理旧定时器，最终解决了这个问题。</p>
+
+        <h3>3.3 GitHub Pages 部署</h3>
+        <p>【范例】项目通过 Git 推送到 GitHub 仓库后，利用 GitHub Pages 服务实现了免费托管。整个过程涉及仓库创建、Token 认证推送、Pages 配置等步骤。这也是一次完整的"开发到上线"流程实践。</p>
+
+        <blockquote>
+          <p>【提示】挑选 1-2 个你觉得最有意思或最有收获的技术细节来写，可以附上简短的代码片段说明。</p>
+        </blockquote>
+
+
+        <!-- ========== 四、思考与总结 ========== -->
+        <h2 id="reflection">四、思考与总结</h2>
+
+        <h3>4.1 AI 辅助编程的优势</h3>
+        <p>【范例】通过这次实践，我深刻体会到了 AI 在以下几个方面的价值：</p>
+        <ul>
+          <li><strong>效率提升：</strong>AI 可以快速生成样板代码，大大缩短了重复编码的时间</li>
+          <li><strong>知识广度：</strong>AI 能够提供多种方案供参考，帮助做出更优的技术决策</li>
+          <li><strong>学习辅助：</strong>阅读 AI 生成的代码本身就是一种有效的学习方式</li>
+        </ul>
+
+        <h3>4.2 AI 的局限与注意事项</h3>
+        <p>【范例】同时，我也认识到了一些重要的局限性：</p>
+        <ul>
+          <li><strong>上下文有限：</strong>AI 不了解完整的项目意图，需要人类明确引导</li>
+          <li><strong>质量参差：</strong>生成的代码必须经过人工审查，不能直接信任</li>
+          <li><strong>缺乏创造性：</strong>AI 更擅长模仿已有模式，而非创造独特设计</li>
+          <li><strong>调试困难：</strong>当 AI 生成的代码出现 bug 时，排查往往比手写的更耗时</li>
+        </ul>
+
+        <h3>4.3 对未来开发的启示</h3>
+        <p>【范例】这次经历让我重新思考了"程序员的核心竞争力"。在未来，能够高效利用 AI 工具的人将更具优势，但前提是必须具备足够的判断力和领域知识来驾驭这些工具。AI 不是替代程序员，而是放大程序员的能力——前提是你要知道该往哪个方向放大。</p>
+
+        <blockquote>
+          <p>【提示】这是最重要的部分！评分标准强调"体现个人理解和思考"。请务必用自己的话写出真实的感受，不要照抄范例。</p>
+        </blockquote>
+
+
+        <!-- ========== 五、参考资料 ========== -->
+        <h2 id="references">五、参考资料</h2>
+        <ul>
+          <li>算法基础课程大作业要求文档</li>
+          <li>MDN Web Docs - <a href="https://developer.mozilla.org/" target="_blank" rel="noopener">https://developer.mozilla.org/</a></li>
+          <li>CSS Grid Guide / Flexbox Tutorial 等（按需补充）</li>
+        </ul>
+
       </div>
 
       <!-- 文章尾部 -->
@@ -62,7 +171,7 @@
   <!-- 页脚 -->
   <footer class="footer">
     <div class="container">
-      <p>&copy; 2026 YangXR. Built with AI assistance.</p>
+      <p>&copy; 2026 PerseusNelson. Built with AI assistance.</p>
     </div>
   </footer>
 
