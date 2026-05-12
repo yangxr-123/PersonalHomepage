@@ -51,4 +51,71 @@ document.addEventListener('DOMContentLoaded', () => {
       lastScrollY = window.scrollY;
     }, { passive: true });
   }
+
+  // 相册轮播
+  const slider = document.querySelector('.gallery-slider');
+  if (slider) {
+    const slides = slider.querySelectorAll('.gallery-slide');
+    const dotsContainer = slider.querySelector('.gallery-dots');
+    const prevBtn = slider.querySelector('.gallery-prev');
+    const nextBtn = slider.querySelector('.gallery-next');
+    let current = 0;
+    let autoPlayTimer;
+
+    // 生成圆点指示器
+    slides.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.classList.add('dot');
+      if (i === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => goTo(i));
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = dotsContainer.querySelectorAll('.dot');
+
+    function goTo(index) {
+      slides[current].classList.remove('active');
+      dots[current]?.classList.remove('active');
+      current = (index + slides.length) % slides.length;
+      slides[current].classList.add('active');
+      dots[current]?.classList.add('active');
+    }
+
+    function next() { goTo(current + 1); }
+    function prev() { goTo(current - 1); }
+
+    prevBtn?.addEventListener('click', () => { prev(); resetAutoPlay(); });
+    nextBtn?.addEventListener('click', () => { next(); resetAutoPlay(); });
+
+    // 自动播放（4秒切换）
+    let isPlaying = true;
+
+    function startAutoPlay() {
+      stopAutoPlay();
+      isPlaying = true;
+      autoPlayTimer = setInterval(() => {
+        next();
+      }, 4000);
+    }
+
+    function stopAutoPlay() {
+      isPlaying = false;
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+      }
+    }
+
+    function resetAutoPlay() {
+      if (isPlaying) {
+        startAutoPlay();
+      }
+    }
+
+    startAutoPlay();
+
+    // 鼠标悬停暂停 / 离开恢复
+    slider.addEventListener('mouseenter', stopAutoPlay);
+    slider.addEventListener('mouseleave', startAutoPlay);
+  }
 });
