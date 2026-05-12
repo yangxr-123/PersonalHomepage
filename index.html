@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YangXR's Homepage</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 导航栏 -->
+  <header class="header">
+    <nav class="nav container">
+      <a href="index.html" class="nav-logo">YangXR</a>
+      <ul class="nav-links">
+        <li><a href="#about">关于我</a></li>
+        <li><a href="#projects">项目</a></li>
+        <li><a href="blog/index.html">博客</a></li>
+      </ul>
+      <button class="nav-toggle" aria-label="切换导航菜单">
+        <span class="hamburger"></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero 区域 -->
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <h1 class="hero-title">你好，我是 <span class="highlight">YangXR</span></h1>
+          <p class="hero-subtitle">三维视觉 / 计算机图形学 / AI</p>
+          <p class="hero-description">
+            专注于三维重建、运动捕捉与计算机视觉领域的研究与应用。
+          </p>
+          <div class="hero-actions">
+            <a href="#about" class="btn btn-primary">了解更多</a>
+            <a href="blog/index.html" class="btn btn-outline">阅读博客</a>
+          </div>
+        </div>
+        <div class="hero-avatar">
+          <div class="avatar-placeholder">
+            <span>YX</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section id="about" class="section about">
+      <div class="container">
+        <h2 class="section-title">关于我</h2>
+        <div class="about-grid">
+          <div class="about-card">
+            <div class="about-icon">🎓</div>
+            <h3>学习方向</h3>
+            <p>计算机科学与技术，专注于计算机视觉与图形学交叉领域。</p>
+          </div>
+          <div class="about-card">
+            <div class="about-icon">🔬</div>
+            <h3>研究兴趣</h3>
+            <p>三维重建（SfM/SLAM）、运动捕捉（MoCap）、人体姿态估计、NeRF/3DGS。</p>
+          </div>
+          <div class="about-card">
+            <div class="about-icon">💻</div>
+            <h3>技术栈</h3>
+            <p>Python、PyTorch、C++、OpenCV、EasyMocap、PyTorch3D。</p>
+          </div>
+          <div class="about-card">
+            <div class="about-icon">🤖</div>
+            <h3>AI 实践</h3>
+            <p>探索 AI Agent 辅助编程工作流，提升开发效率与代码质量。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 项目展示 -->
+    <section id="projects" class="section projects">
+      <div class="container">
+        <h2 class="section-title">项目展示</h2>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-tag">三维视觉</div>
+            <h3>相机标定与运动捕捉</h3>
+            <p>基于 EasyMocap 的多视角相机标定与人体重建系统，用于精确的三维人体运动捕获。</p>
+            <div class="project-tech">
+              <span>Python</span><span>EasyMocap</span><span>OpenCV</span>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-tag">深度学习</div>
+            <h3>Meshes 与 PyTorch3D</h3>
+            <p>三维网格数据处理与 PyTorch3D 深度学习框架的学习与实践，探索可微分渲染技术。</p>
+            <div class="project-tech">
+              <span>PyTorch</span><span>PyTorch3D</span>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-tag">Web 开发</div>
+            <h3>个人主页 (本项目)</h3>
+            <p>使用纯 HTML/CSS/JS 构建的响应式个人主页与技术博客平台，AI 辅助开发实践。</p>
+            <div class="project-tech">
+              <span>HTML</span><span>CSS</span><span>JavaScript</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 博客入口 -->
+    <section class="section blog-preview">
+      <div class="container">
+        <h2 class="section-title">最新博客</h2>
+        <div class="blog-card">
+          <div class="blog-card-content">
+            <h3>第一篇技术博客</h3>
+            <p>主题即将揭晓，敬请期待...</p>
+            <a href="blog/index.html" class="btn btn-primary">查看全部博客 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 YangXR. Built with AI assistance.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
