@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Agent 辅助编程实践：从零搭建个人主页 - YangXR's Homepage</title>
+  <title>Resplat方法的稀疏视角重建 - YangXR's Homepage</title>
   <link rel="stylesheet" href="../../css/style.css">
   <link rel="stylesheet" href="../../css/post.css">
 </head>
@@ -24,140 +24,203 @@
   </header>
 
   <main>
-    <!-- 文章头部 -->
     <article class="post-container">
       <header class="post-header">
         <a href="../index.html" class="back-link">← 返回博客列表</a>
-        <h1 class="post-title">AI Agent 辅助编程实践：从零搭建个人主页的思考与总结</h1>
+        <h1 class="post-title">ReSplat 方法的稀疏视角重建</h1>
         <div class="post-meta">
           <time datetime="2026-05-12">2026年5月12日</time>
-          <span class="post-tag">AI & 开发实践</span>
+          <span class="post-tag">3DGS / 计算机视觉</span>
+        </div>
+        <div class="post-tags-inline">
+          <span>#3D重建</span>
+          <span>#计算机视觉</span>
+          <span>#3DGS</span>
+          <span>#深度学习</span>
+          <span>#前馈网络</span>
         </div>
       </header>
 
-      <!-- 文章内容 -->
       <div class="post-content">
 
-        <!-- ========== 引言 ========== -->
-        <h2 id="intro">引言</h2>
+        <p>在 3D 生成与重建领域，3D 高斯泼溅（<strong>3D Gaussian Splatting, 3DGS</strong>）因其卓越的渲染质量和实时帧率，已逐渐成为取代传统 NeRF 的主流技术。然而，3DGS 仍存在一个显著的局限性：在<strong>稀疏视图</strong>（输入图像极少）场景下，传统的基于优化的方法不仅耗时较长（通常需要数分钟），且极易发生过拟合。</p>
 
-        <p>【范例】在算法基础课程的大作业中，我需要使用 AI Agent 辅助完成个人主页网站与技术博客的搭建。这次作业不仅是一次 Web 开发练习，更是一次对"人机协作编程模式"的深度体验。本文将记录从项目规划、技术选型、代码生成到最终部署的全过程，重点分享我在使用 AI 辅助编程过程中的观察与思考。</p>
+        <p>尽管近期学术界提出了一系列前馈模型（Feed-forward models）以实现快速的三维生成，但这些模型大多依赖单次前向传递推理。由于缺乏迭代纠偏机制，一旦网络初始预测存在偏差，便无法在测试阶段进行自我修正，进而限制了最终的重建精度。</p>
 
-        <blockquote>
-          <p>【提示】这里可以写：你为什么选这个主题、背景是什么、你对 AI 编程工具的初始印象等。</p>
-        </blockquote>
+        <p>在此背景下，<strong>ReSplat (Learning Recurrent Gaussian Splatting)</strong> 研究通过一种巧妙的架构打破了"速度"与"精度"的固有权衡。该研究证明：引导神经网络利用渲染误差进行反馈与自我纠正，是实现高效且高质量 3D 重建的有效途径。</p>
 
+        <!-- ========== 核心挑战 ========== -->
+        <h2 id="challenge">核心挑战：稀疏视图重建的困境</h2>
 
-        <!-- ========== 一、项目概述 ========== -->
-        <h2 id="project-overview">一、项目概述</h2>
+        <p>以仅包含三张不同视角图像的目标物体为例，现有的两种主要技术路径均面临挑战：</p>
 
-        <h3>1.1 任务目标</h3>
-        <p>【范例】本次大作业要求完成两部分内容：</p>
         <ul>
-          <li><strong>搭建个人主页：</strong>包含个人简介、项目展示、博客入口等基本功能</li>
-          <li><strong>撰写技术博客：</strong>选择一个技术主题，撰写体现个人思考的文章</li>
-          <li><strong>使用 AI Agent 协作：</strong>整个开发过程需要借助 AI 工具完成</li>
+          <li><strong>传统基于优化的 3DGS：</strong> 需要初始化大量随机的高斯点，随后通过反向传播（Backpropagation）计算梯度，逐步优化高斯点的位置与颜色属性。该过程对显存消耗极大，且在极度稀疏的视图下，模型难以约束未观测区域，容易产生严重的视觉伪影（Artifacts）。</li>
+          <li><strong>传统前馈网络：</strong> 通过 CNN 或 Transformer 提取图像特征并直接输出 3D 高斯参数。虽然推理速度极快，但由于缺乏反馈调节机制，无法动态纠正初始阶段的预测偏差。</li>
         </ul>
 
-        <h3>1.2 技术选型</h3>
-        <p>【范例】经过评估，我选择了纯 HTML + CSS + JavaScript 的技术栈。主要考虑因素包括：零依赖、易于理解、部署简单、足以满足作业需求。</p>
-
-        <pre><code>// 项目结构示例
-PersonalHomepage/
-├── index.html              # 首页
-├── AGENTS.md               # AI 协作规范文档
-├── blog/
-│   ├── index.html          # 博客列表
-│   └── posts/
-│       └── first-post.html # 博客文章
-├── css/                    # 样式文件
-└── js/                     # 脚本文件
-</code></pre>
-
-        <blockquote>
-          <p>【提示】这里可以补充：你的具体选型理由、是否有考虑过其他方案（如 React/Vue）、最终决策过程等。</p>
-        </blockquote>
+        <p>ReSplat 的核心设计理念在于：<strong>保留前馈网络的高效推理速度，同时赋予其传统优化方法的迭代纠错能力，且完全规避计算代价高昂的梯度反向传播。</strong></p>
 
 
-        <!-- ========== 二、AI 协作流程 ========== -->
-        <h2 id="ai-workflow">二、AI 协作工作流</h2>
+        <!-- ========== ReSplat 架构解析 ========== -->
+        <h2 id="architecture">ReSplat 架构解析：端到端的自适应机制</h2>
 
-        <h3>2.1 规范先行：编写 AGENTS.md</h3>
-        <p>【范例】按照课程推荐的 AI 编程流程，我首先创建了 <code>AGENTS.md</code> 规范文档。这份文档定义了项目的结构约定、编码规范、设计风格等内容，相当于给 AI Agent 提供了一份"项目说明书"。实际经验表明，规范文档越清晰，后续与 AI 的协作效率越高。</p>
+        <p>ReSplat 的完整工作流被划分为两个关键阶段：</p>
 
-        <h3>2.2 分步迭代开发</h3>
-        <p>【范例】我采用了分步迭代的开发方式：</p>
-        <ol>
-          <li><strong>第一步 - 骨架搭建：</strong>让 AI 生成所有 HTML 页面的基础结构和导航框架</li>
-          <li><strong>第二步 - 样式实现：</strong>逐步完善 CSS，包括响应式布局和交互效果</li>
-          <li><strong>第三步 - 功能增强：</strong>添加图片轮播、平滑滚动等 JavaScript 交互逻辑</li>
-          <li><strong>第四步 - 反复调整：</strong>根据预览效果不断修改样式和内容</li>
-        </ol>
+        <h3>阶段一：紧凑初始化（大幅降低计算复杂度）</h3>
 
-        <h3>2.3 实际协作中的挑战</h3>
-        <p>【范例】在实际操作中，我也遇到了一些典型问题……</p>
+        <p>为提升计算效率，ReSplat 摒弃了在原图分辨率上逐像素生成高斯点的常规做法。</p>
 
-        <blockquote>
-          <p>【提示】这里是核心部分！建议详细展开写：<br>
-          - AI 生成的代码哪些地方你满意？<br>
-          - 哪些地方不符合预期，你是如何修改的？<br>
-          - 有没有遇到 AI "幻觉"或错误代码？如何发现的？<br>
-          - 你觉得 AI 做得好的地方 vs 需要人工把关的地方分别是什么？</p>
-        </blockquote>
-
-
-        <!-- ========== 三、关键技术与实现 ========== -->
-        <h2 id="tech-details">三、关键技术与实现</h2>
-
-        <h3>3.1 响应式布局设计</h3>
-        <p>【范例】页面采用了移动优先（Mobile-First）的设计策略，通过 CSS Grid 和 Flexbox 实现灵活布局。针对不同屏幕尺寸设置了三个断点：Mobile (&lt;768px)、Tablet (768px-1024px)、Desktop (&gt;1024px)。这种方式确保了页面在各种设备上的可访问性。</p>
-
-        <h3>3.2 图片轮播组件</h3>
-        <p>【范例】Hero 区域的相册采用了纯原生 JavaScript 实现的轮播组件，支持自动播放（4秒间隔）、手动切换、圆点指示器和鼠标悬停暂停等功能。在实现过程中遇到了定时器管理的问题——当用户快速移入移出时会出现连续切换的现象。通过引入状态标志位（<code>isPlaying</code>）并确保每次启动前清理旧定时器，最终解决了这个问题。</p>
-
-        <h3>3.3 GitHub Pages 部署</h3>
-        <p>【范例】项目通过 Git 推送到 GitHub 仓库后，利用 GitHub Pages 服务实现了免费托管。整个过程涉及仓库创建、Token 认证推送、Pages 配置等步骤。这也是一次完整的"开发到上线"流程实践。</p>
-
-        <blockquote>
-          <p>【提示】挑选 1-2 个你觉得最有意思或最有收获的技术细节来写，可以附上简短的代码片段说明。</p>
-        </blockquote>
-
-
-        <!-- ========== 四、思考与总结 ========== -->
-        <h2 id="reflection">四、思考与总结</h2>
-
-        <h3>4.1 AI 辅助编程的优势</h3>
-        <p>【范例】通过这次实践，我深刻体会到了 AI 在以下几个方面的价值：</p>
         <ul>
-          <li><strong>效率提升：</strong>AI 可以快速生成样板代码，大大缩短了重复编码的时间</li>
-          <li><strong>知识广度：</strong>AI 能够提供多种方案供参考，帮助做出更优的技术决策</li>
-          <li><strong>学习辅助：</strong>阅读 AI 生成的代码本身就是一种有效的学习方式</li>
+          <li><strong>16倍降采样特征提取：</strong> 网络首先提取图像的高维特征，并在空间维度下采样 16 倍。这意味着生成的初始 3D 高斯点数量仅为传统方法的 1/16。</li>
+          <li><strong>特征反投影：</strong> 利用已知的相机位姿（无需严苛的共面约束，仅需具备共视区域）与预测的深度图，将携带语义特征的 2D 像素点反投影至 3D 空间。</li>
+          <li><strong>高斯参数回归：</strong> 借助预训练的局部注意力（kNN Attention）和全局注意力（Global Attention）机制解析高维特征，生成初始的高斯参数（位置、缩放、颜色等）及隐藏状态（Latent state）。</li>
         </ul>
 
-        <h3>4.2 AI 的局限与注意事项</h3>
-        <p>【范例】同时，我也认识到了一些重要的局限性：</p>
+        <h3>阶段二：无梯度的循环更新（核心创新所在）</h3>
+
+        <p>此阶段是 ReSplat 算法的重点。模型不再依赖梯度下降，而是将"渲染误差"直接作为网络的前向输入信号进行驱动。</p>
+
         <ul>
-          <li><strong>上下文有限：</strong>AI 不了解完整的项目意图，需要人类明确引导</li>
-          <li><strong>质量参差：</strong>生成的代码必须经过人工审查，不能直接信任</li>
-          <li><strong>缺乏创造性：</strong>AI 更擅长模仿已有模式，而非创造独特设计</li>
-          <li><strong>调试困难：</strong>当 AI 生成的代码出现 bug 时，排查往往比手写的更耗时</li>
+          <li><strong>渲染误差提取：</strong> 利用当前的高斯参数渲染生成 2D 图像，并将其与真实的输入图像进行作差对比，获取高维度的"误差图"。</li>
+          <li><strong>全局注意力映射：</strong> 全局注意力模块将 2D 平面的误差精准地反向分配给 3D 空间中对应的相关高斯点，从而生成个体的"误差特征"。</li>
+          <li><strong>参数增量预测 (Delta Update)：</strong> 网络将高斯点的当前状态与误差特征进行拼接，通过专门的更新模块直接预测出高斯参数的修正增量（例如位置偏移量、颜色调整值）。</li>
         </ul>
 
-        <h3>4.3 对未来开发的启示</h3>
-        <p>【范例】这次经历让我重新思考了"程序员的核心竞争力"。在未来，能够高效利用 AI 工具的人将更具优势，但前提是必须具备足够的判断力和领域知识来驾驭这些工具。AI 不是替代程序员，而是放大程序员的能力——前提是你要知道该往哪个方向放大。</p>
-
-        <blockquote>
-          <p>【提示】这是最重要的部分！评分标准强调"体现个人理解和思考"。请务必用自己的话写出真实的感受，不要照抄范例。</p>
-        </blockquote>
+        <p>整个过程通过循环迭代完成。相较于传统 3DGS 需要成百上千次的优化迭代，<strong>ReSplat 仅需循环约 4 次</strong>，即可达到高水平的重建精度。</p>
 
 
-        <!-- ========== 五、参考资料 ========== -->
-        <h2 id="references">五、参考资料</h2>
+        <!-- ========== 性能优势 ========== -->
+        <h2 id="performance">性能优势与应用前景</h2>
+
+        <p>对于学术界与工业界的研究人员而言，ReSplat 展现出以下显著的落地优势：</p>
+
         <ul>
-          <li>算法基础课程大作业要求文档</li>
-          <li>MDN Web Docs - <a href="https://developer.mozilla.org/" target="_blank" rel="noopener">https://developer.mozilla.org/</a></li>
-          <li>CSS Grid Guide / Flexbox Tutorial 等（按需补充）</li>
+          <li><strong>卓越的零样本 (Zero-shot) 泛化能力：</strong> 得益于基于误差的测试时自适应（Test-time adaptation）机制，即使面对未见过的数据分布、不同的输入视图数量（兼容 2 至 32 张）以及多样的图像分辨率，模型依然能够保持稳健的重建效果。</li>
+          <li><strong>优化的硬件资源利用率：</strong>
+            <ul>
+              <li>初始点云规模缩小至 1/16，极大缓解了系统的计算与显存压力</li>
+              <li>完全剥离了繁重的梯度图存储需求</li>
+              <li>推理速度极快：在单张消费级 GPU 上，仅需不到 0.8 秒即可基于稀疏视图完成高质量的 3D 场景重建</li>
+            </ul>
+          </li>
+          <li><strong>完善的开源生态：</strong> 官方代码库结构清晰，底层依托目前最主流的 <code>gsplat</code> 渲染引擎。对于使用旧版开发环境（如 PyTorch 2.5 + CUDA 12.1）的工程师，在完成底层算子（<code>gsplat</code> 与 <code>pointops</code>）的本地编译后，同样能够顺利部署与运行。</li>
         </ul>
+
+
+        <!-- ========== 实现效果 ========== -->
+        <h2 id="results">实现效果</h2>
+
+        <figure class="img-group">
+          <img src="../../assets/blog/images/input.png" alt="输入图像">
+          <figcaption>输入稀疏视角图像</figcaption>
+        </figure>
+
+        <figure class="img-group">
+          <img src="../../assets/blog/images/render_output.png" alt="渲染输出">
+          <figcaption>ReSplat 重建渲染结果</figcaption>
+        </figure>
+
+        <p>不难看出，场景重现细节还原非常丰富。</p>
+
+
+        <!-- ========== pointops 数据格式详解 ========== -->
+        <h2 id="pointops">ReSplat 管线下的数据格式：pointops 核心函数拆解</h2>
+
+        <p>在 ReSplat 和 3DGS 的语境下，<code>pointops</code> 承载了所有不规则 3D 点云的局部特征提取与全局信息融合任务。以下是其核心函数和数据结构的拆解，希望能减少读者在配置 ReSplat 过程中的试错成本。</p>
+
+        <h3>一、空间检索与下采样类 (Spatial Search &amp; Sampling)</h3>
+
+        <p>这类函数负责在广袤的 3D 空间中寻找关键节点并建立邻域关系。</p>
+
+        <h4>1. <code>knn_query</code> (K近邻查询)</h4>
+        <ul>
+          <li><strong>几何意义：</strong> 寻找空间中距离某个中心点最近的 K 个邻居，这是构建局部几何拓扑图的基础。</li>
+          <li><strong>避坑签名：</strong> <code>knn_query(nsample, xyz, offset, new_xyz=None, new_offset=None)</code></li>
+          <li><strong>致命陷阱：</strong> <code>nsample</code>（近邻数）必须放在<strong>第一个参数</strong>位置，有违常规习惯。</li>
+          <li><strong>核心输出：</strong> 返回 <code>(idx, dist)</code> 元组。其中 <code>idx</code> 为 <code>int32</code> 类型的邻居索引，<code>dist</code> 为 <code>float32</code> 类型的欧氏距离。</li>
+        </ul>
+
+        <h4>2. <code>farthest_point_sampling</code> (FPS 最远点采样)</h4>
+        <ul>
+          <li><strong>几何意义：</strong> 在空间中均匀地抽取骨架点。ReSplat 的"紧凑初始化"极度依赖它来过滤冗余点，保留最具代表性的空间锚点。</li>
+          <li><strong>输入规范：</strong> <code>(xyz, offset, new_offset)</code>。注意，必须传满这三个参数。</li>
+          <li><strong>核心输出：</strong> <code>(M,)</code> 形状的 <code>int32</code> 索引张量，代表被选中的骨干点。</li>
+        </ul>
+
+        <h3>二、特征成组与提取类 (Feature Grouping)</h3>
+
+        <p>在找到邻居关系后，需要把它们的特征打包在一起，送入神经网络处理。</p>
+
+        <h4>1. <code>grouping</code> (特征分组)</h4>
+        <ul>
+          <li><strong>几何意义：</strong> 根据已知的邻居索引图，把分散在显存各处的点特征"拉"到一起，形成局部特征块。</li>
+          <li><strong>输入规范：</strong> <code>(idx, feat, xyz, new_xyz=None, with_xyz=False)</code>。此处的 <code>idx</code> 在 Python 层允许传入 <code>int64</code> 类型。</li>
+          <li><strong>核心输出：</strong> 如果 <code>with_xyz=True</code>，输出的特征维度会变成 <code>C+3</code>，即物理相对坐标与高维特征拼接在了一起。</li>
+        </ul>
+
+        <h4>2. <code>knn_query_and_group</code> (查询并分组)</h4>
+        <ul>
+          <li><strong>功能定位：</strong> 上述两步的组合——先查 KNN 再拉取特征。</li>
+          <li><strong>致命陷阱：</strong> 返回的是一个元组 <code>(grouped_feat, idx)</code>。<strong>绝对不能直接调用 .shape</strong>，必须先解包获取 <code>grouped_feat</code>。</li>
+        </ul>
+
+        <h3>三、注意力机制类 (Attention Mechanism)</h3>
+
+        <p>这是 ReSplat 的核心组件，用于判断"哪些点对当前误差负有主要责任"。它被拆成了两步执行。</p>
+
+        <h4>1. <code>attention_relation_step</code> (注意力关系计算)</h4>
+        <ul>
+          <li><strong>几何意义：</strong> 计算 Target 点与 Refer 点之间的相关性权重。它决定了信息应该如何沿着 3D 空间流动。</li>
+          <li><strong>输入规范：</strong> <code>(query, key, weight, index_target, index_refer)</code></li>
+          <li><strong>核心输出：</strong> <code>(M, G)</code> 的权重矩阵，其中 M 是交互对的数量，G 是多头注意力的头数。</li>
+        </ul>
+
+        <h4>2. <code>attention_fusion_step</code> (注意力特征融合)</h4>
+        <ul>
+          <li><strong>几何意义：</strong> 根据上一步算出的权重，将 Refer 点的特征（Value）按比例注入到 Target 点中。</li>
+          <li><strong>输入规范：</strong> <code>(weight, value, index_target, index_refer)</code></li>
+          <li><strong>核心输出：</strong> <code>(N, G, C)</code>，即融合了上下文信息的全新点特征。</li>
+        </ul>
+
+        <h3>四、局部微观运算类 (Local Geometry Operations)</h3>
+
+        <p>这类函数用于计算中心点与其邻居之间的差异，并进行信息汇总。<strong>这是数据类型要求最严苛的重灾区。</strong></p>
+
+        <h4>1. <code>subtraction</code> (特征相减)</h4>
+        <ul>
+          <li><strong>功能定位：</strong> 计算中心点与邻居的特征差异。</li>
+          <li><strong>致命陷阱：</strong> <code>(input1, input2, idx)</code>。传入的 <code>idx</code> 索引张量<strong>必须手动转换为 int32</strong>（如 <code>idx.int()</code>）。传入 int64 会直接引发 CUDA 崩溃。</li>
+        </ul>
+
+        <h4>2. <code>aggregation</code> (聚合运算)</h4>
+        <ul>
+          <li><strong>功能定位：</strong> 将邻域特征差异按权重聚回中心点。</li>
+          <li><strong>输入规范：</strong> <code>(input, position, weight, idx)</code>。同样，<code>idx</code> 必须是 <code>int32</code>，且必须传满这 4 个参数。</li>
+        </ul>
+
+        <h3>五、全局统筹参数：<code>offset</code> (批次偏移量)</h3>
+
+        <p>贯穿所有上述算子，有一个极为特殊的输入：<code>offset</code>。</p>
+
+        <ul>
+          <li><strong>物理意义：</strong> 3D 点云与 2D 图像不同，它无法形成规则的矩形 Tensor。如果一个批次（Batch）里有多张图片生成的点云，它们会被直接拼成一条一维数组存入显存。<code>offset</code> 就是指示"这一列点里，前 100 个属于第一张图，第 101 到 300 个属于第二张图"的<strong>累加路标</strong>。</li>
+          <li><strong>格式要求：</strong> 必须是 <code>int32</code> 的累加张量。它<strong>不是</strong>类似 <code>[0,0,1,1]</code> 这样的 one-hot 向量，而是形如 <code>[100, 300, 450]</code> 的界碑。</li>
+        </ul>
+
+
+        <!-- ========== 硬件格式 ========== -->
+        <h2 id="hardware">ReSplat 依赖的硬件格式</h2>
+
+        <p>ReSplat 输入只需要带有相机位姿的 2-32 张 RGB 图像。它对相机位姿没有要求，不同于 GPS-Gaussian 等基于视差的深度图重现；后者依赖视差配准，对不同相机所成角度、相机是否处于水平线上都有更严苛的需求。</p>
+
+
+        <!-- ========== 结语 ========== -->
+        <h2 id="conclusion">结语</h2>
+
+        <p>ReSplat 为 3D 重建领域提供了一种极具启发性的新范式。该研究表明，在图形学与深度学习的交叉研究中，提升模型性能并非只能单纯依赖底层算子优化或规模化的算力堆叠。通过重构误差信号的传递路径，利用前向网络预测替代复杂的数学求导，我们完全可以在重建效率与视觉质量之间取得最理想的平衡。</p>
+
+        <p>如果您对 3D 视觉和稀疏视图合成技术感兴趣，建议前往 GitHub 查阅该项目的开源代码，亲自验证其在亚秒级时间内的 3D 场景生成能力。</p>
 
       </div>
 

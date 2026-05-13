@@ -144,6 +144,43 @@
   border-top: 1px solid var(--color-border);
 }
 
+/* 行内标签 */
+.post-tags-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+}
+
+.post-tags-inline span {
+  padding: 4px 12px;
+  background-color: rgba(9, 132, 227, 0.08);
+  color: var(--color-primary);
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* 图片组 */
+.img-group {
+  margin: var(--spacing-lg) 0;
+  text-align: center;
+}
+
+.img-group img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.img-group figcaption {
+  margin-top: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-light);
+  font-style: italic;
+}
+
 /* ========== 响应式 ========== */
 @media (max-width: 768px) {
   .post-container {
